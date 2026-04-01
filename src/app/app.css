@@ -12,6 +12,22 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  transition: background 0.5s ease;
+}
+
+/* Purple Theme */
+:host(.theme-purple) {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Blue Theme */
+:host(.theme-blue) {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+}
+
+/* Pink Theme */
+:host(.theme-pink) {
+  background: linear-gradient(135deg, #ff6b9d, #d63447);
 }
 
 .container {
@@ -19,7 +35,31 @@
   background: rgba(255, 255, 255, 0.08);
   padding: 20px;
   border-radius: 16px;
-  margin-top: 60px;
+  margin-top: 30px;
+}
+.themes {
+  display: flex;
+  justify-content: center;
+}
+
+.themes button.selected {
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(90, 79, 207, 0.5);
+  font-size: 24px;
+}
+
+:host(.theme-purple) .themes button.selected {
+  background: #5a4fcf;
+}
+
+:host(.theme-blue) .themes button.selected {
+  background: #2e5c8a;
+  box-shadow: 0 0 15px rgba(46, 92, 138, 0.5);
+}
+
+:host(.theme-pink) .themes button.selected {
+  background: #c92a3f;
+  box-shadow: 0 0 15px rgba(201, 42, 63, 0.5);
 }
 
 input {
@@ -54,6 +94,33 @@ button:hover {
   transform: translateY(-1px);
 }
 
+/* Purple Theme Buttons */
+:host(.theme-purple) button {
+  color: #5a4fcf;
+}
+
+:host(.theme-purple) button:hover {
+  background: #f1f1ff;
+}
+
+/* Blue Theme Buttons */
+:host(.theme-blue) button {
+  color: #2e5c8a;
+}
+
+:host(.theme-blue) button:hover {
+  background: #e3f0ff;
+}
+
+/* Pink Theme Buttons */
+:host(.theme-pink) button {
+  color: #c92a3f;
+}
+
+:host(.theme-pink) button:hover {
+  background: #ffe3e8;
+}
+
 .task {
   margin: 10px 0;
   padding: 14px 16px;
@@ -84,6 +151,31 @@ button:hover {
 
 .task button:hover {
   background: #ff4b4b;
+}
+
+/* Task Buttons Theme Colors */
+:host(.theme-purple) .task button {
+  background: #5a4fcf;
+}
+
+:host(.theme-purple) .task button:hover {
+  background: #4a3bc0;
+}
+
+:host(.theme-blue) .task button {
+  background: #2e5c8a;
+}
+
+:host(.theme-blue) .task button:hover {
+  background: #1f3f5a;
+}
+
+:host(.theme-pink) .task button {
+  background: #c92a3f;
+}
+
+:host(.theme-pink) .task button:hover {
+  background: #9d1f2e;
 }
 .task-item {
   display: flex;

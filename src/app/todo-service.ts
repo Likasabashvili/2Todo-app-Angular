@@ -7,9 +7,10 @@ export class TodoService {
   todos: string[] = [];
   todoText: string = '';
 
-  addTodos() {
-    this.todos.push(this.todoText);
-    this.todoText = '';
+  addTodos(todo: string): void {
+    if (todo.trim()) {
+      this.todos.push(todo.trim());
+    }
   }
 
   getTodos() {
@@ -23,4 +24,17 @@ export class TodoService {
   clearAll() {
     this.todos = [];
   }
+
+  editTodos(index: number, newTodo: string) {
+    if (newTodo.trim()) {
+      this.todos[index] = newTodo.trim();
+    }
+  }
+  promptEdit(index: number) {
+    const newTodo = prompt('Edit your To Do:', this.todos[index]);
+    if (newTodo !== null) {
+      this.editTodos(index, newTodo);
+    }
+  }
+
 }

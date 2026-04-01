@@ -1,13 +1,32 @@
-<div class="container">
-  <input [(ngModel)]="todoService.todoText" placeholder="Enter your To Do here..." />
-  <button (click)="todoService.addTodos()">Add</button>
-  <button (click)="todoService.clearAll()">clear all</button>
-  <div class="task">
-    @for (todo of todoService.todos; track $index) {
-      <div class="task-item">
-        {{ todo }}
-        <button (click)="todoService.deleteTodos($index)">Delete</button>
-      </div>
-    }
+<div>
+  <div class="themes">
+    <button>choose theme color:</button>
+    <button
+      [class.selected]="selectedTheme() === '💜'"
+      (click)="selectTheme('💜')"
+      aria-selected="true"
+    >
+      💜
+    </button>
+    <button [class.selected]="selectedTheme() === '🩵'" (click)="selectTheme('🩵')">🩵</button>
+    <button [class.selected]="selectedTheme() === '🩷'" (click)="selectTheme('🩷')">🩷</button>
+  </div>
+  <div class="container">
+    <input [(ngModel)]="todoService.todoText" placeholder="Enter your To Do here..." />
+    <button (click)="todoService.addTodos(todoService.todoText); todoService.todoText = ''">
+      Add
+    </button>
+    <button (click)="todoService.clearAll()">clear all</button>
+    <div class="task">
+      @for (todo of todoService.todos; track $index) {
+        <div class="task-item">
+          {{ todo }}
+          <div>
+            <button (click)="todoService.promptEdit($index)">Edit</button>
+            <button (click)="todoService.deleteTodos($index)">Delete</button>
+          </div>
+        </div>
+      }
+    </div>
   </div>
 </div>
